@@ -1,0 +1,38 @@
+server.log:[20:23:37] [main/ERROR] (Minecraft) No data fixer registered for mega_ifrit
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE recipes: 343 інгредієнтів замінено (сід 12345, спроба 0)
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft table minecraft:crafting_table [jungle_planks jungle_planks jungle_planks jungle_planks] -> 1 crafting_table
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft inv2x2 minecraft:crafting_table -> 1 crafting_table
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft table minecraft:oak_planks [red_sandstone] -> 4 oak_planks
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft table minecraft:stick [jungle_planks jungle_planks] -> 4 stick
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft inv2x2 minecraft:stick -> 4 stick
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft table minecraft:wooden_pickaxe [jungle_planks jungle_planks jungle_planks diorite diorite] -> 1 wooden_pickaxe
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft table minecraft:stone_pickaxe [white_tulip white_tulip white_tulip diorite diorite] -> 1 stone_pickaxe
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft table minecraft:furnace [white_tulip white_tulip white_tulip white_tulip white_tulip white_tulip white_tulip white_tulip] -> 1 furnace
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft table minecraft:iron_pickaxe [honey_bottle honey_bottle honey_bottle diorite diorite] -> 1 iron_pickaxe
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft table minecraft:torch [black_wool diorite] -> 4 torch
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft inv2x2 minecraft:torch -> 4 torch
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft table minecraft:book [waxed_copper_block waxed_copper_block waxed_copper_block black_carpet] -> 1 book
+server.log:[20:24:14] [Server thread/INFO] (dragoncurse) DC_SMOKE craft table minecraft:ender_eye [diamond blaze_powder] -> 1 ender_eye
+server.log:[20:24:15] [Server thread/INFO] (dragoncurse) DC_SMOKE fortress near BlockPos{x=112, y=0, z=672}
+server.log:[20:24:18] [Server thread/INFO] (dragoncurse) DC_SMOKE arena piece present: true box=BoundingBox{minX=113, minY=42, minZ=680, maxX=133, maxY=59, maxZ=700}
+server.log:[20:24:18] [Server thread/INFO] (dragoncurse) DC_SMOKE arena floor block: Block{minecraft:chiseled_nether_bricks}
+server.log:[20:24:18] [Server thread/INFO] (dragoncurse) DC_SMOKE_SERVER_OK
+server.log:[20:24:33] [Server thread/INFO] (dragoncurse) DC_SMOKE mega ifrits loaded: 1 arena=BoundingBox{minX=113, minY=42, minZ=680, maxX=133, maxY=59, maxZ=700}
+server.log:[20:24:33] [Server thread/INFO] (dragoncurse) DC_SMOKE ifrits in arena: 1
+client.log:[20:25:04] [Render thread/ERROR] (Minecraft) No data fixer registered for mega_ifrit
+client.log:[20:25:09] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+client.log:[20:25:11] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+client.log:[20:25:23] [VoicechatSoundManagerThread/ERROR] (voicechat) [voicechat/ClientVoicechat] Failed to start sound manager
+client.log:[20:25:25] [MicrophoneThread/ERROR] (voicechat) [voicechat/ClientVoicechat] Failed to start microphone thread
+client.log:[20:25:25] [Render thread/INFO] (dragoncurse) DC_SMOKE shader ok shaders/post/blind_world.json
+client.log:[20:25:25] [Render thread/INFO] (dragoncurse) DC_SMOKE shader ok shaders/post/blind_gui.json
+client.log:[20:25:28] [Render thread/INFO] (dragoncurse) DC_SMOKE screenshot 1_normal
+client.log:[20:25:31] [Render thread/INFO] (dragoncurse) DC_SMOKE screenshot 2_blind_world
+client.log:[20:25:33] [Render thread/INFO] (dragoncurse) DC_SMOKE screenshot 3_blind_inventory
+client.log:[20:25:35] [Render thread/INFO] (dragoncurse) DC_SMOKE screenshot 4_book
+client.log:[20:25:37] [Render thread/INFO] (dragoncurse) DC_SMOKE screenshot 5_book_stone_pickaxe
+client.log:[20:25:38] [Render thread/INFO] (dragoncurse) DC_SMOKE screenshot 6_book_excalibur
+client.log:[20:25:40] [Render thread/INFO] (dragoncurse) DC_SMOKE screenshot 7_mute_hud
+client.log:[20:25:47] [Render thread/INFO] (dragoncurse) DC_SMOKE screenshot 8_title_after_exit
+client.log:[20:25:47] [Render thread/INFO] (dragoncurse) DC_SMOKE after exit active=false role=NONE
+client.log:[20:25:48] [Render thread/INFO] (dragoncurse) DC_SMOKE_CLIENT_OK
