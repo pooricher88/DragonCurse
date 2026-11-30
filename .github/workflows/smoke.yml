@@ -1,6 +1,9 @@
 name: smoke-test
 on: [workflow_dispatch, push]
 
+permissions:
+  contents: write
+
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -48,3 +51,14 @@ jobs:
             server.log
             client.log
             run/screenshots/
+      - name: Publish screenshots to branch smoke-shots
+        if: always()
+        run: |
+          mkdir -p /tmp/shots
+          cp run/screenshots/*.png /tmp/shots/ 2>/dev/null || true
+          grep -aE "DC_SMOKE|ERROR" server.log client.log > /tmp/shots/smoke.txt 2>/dev/null || true
+          cd /tmp/shots
+          git init -q -b smoke-shots
+          git add .
+          git -c user.name=ci -c user.email=ci@example.com commit -qm "smoke screenshots"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" smoke-shots
