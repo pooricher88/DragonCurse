@@ -4,7 +4,7 @@ import com.madiig.dragoncurse.item.ModItems;
 import com.madiig.dragoncurse.recipe.ExcaliburRecipe;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NbtUtils;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
