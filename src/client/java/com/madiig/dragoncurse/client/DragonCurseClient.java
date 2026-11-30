@@ -31,6 +31,11 @@ import net.minecraft.client.gui.screens.inventory.CraftingScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.RecipeBookType;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.ResourceManager;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.UUID;
@@ -44,6 +49,18 @@ public class DragonCurseClient implements ClientModInitializer {
                 InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, "category.dragoncurse"));
 
         DragonCurse.openBookHook = () -> Minecraft.getInstance().setScreen(new CurseBookScreen());
+
+        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
+            @Override
+            public ResourceLocation getFabricId() {
+                return DragonCurse.id("blind_shaders");
+            }
+
+            @Override
+            public void onResourceManagerReload(ResourceManager manager) {
+                BlindEffect.reset();
+            }
+        });
 
         EntityRendererRegistry.register(ModEntities.MEGA_IFRIT, MegaIfritRenderer::new);
 

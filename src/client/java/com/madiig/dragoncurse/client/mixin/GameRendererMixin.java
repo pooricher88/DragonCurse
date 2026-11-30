@@ -4,7 +4,6 @@ import com.madiig.dragoncurse.client.render.BlindEffect;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.GameRenderer;
-import net.minecraft.server.packs.resources.ResourceManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -26,11 +25,6 @@ public abstract class GameRendererMixin {
 
     @Inject(method = "resize", at = @At("TAIL"))
     private void dc$resize(int w, int h, CallbackInfo ci) {
-        BlindEffect.reset();
-    }
-
-    @Inject(method = "onResourceManagerReload", at = @At("TAIL"))
-    private void dc$reload(ResourceManager rm, CallbackInfo ci) {
         BlindEffect.reset();
     }
 }
