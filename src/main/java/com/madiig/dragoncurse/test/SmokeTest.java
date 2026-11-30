@@ -60,6 +60,8 @@ public final class SmokeTest {
                         for (int cz = arenaBox.minZ() >> 4; cz <= arenaBox.maxZ() >> 4; cz++)
                             nether.getChunk(cx, cz, ChunkStatus.FULL, true);
                     BlockPos c = arenaBox.getCenter();
+                    nether.setChunkForced(c.getX() >> 4, c.getZ() >> 4, true);
+                    arenaCheck = arenaBox;
                     DragonCurse.LOGGER.info("DC_SMOKE arena floor block: " + nether.getBlockState(new BlockPos(c.getX(), arenaBox.minY(), c.getZ())));
                 }
             }
@@ -69,11 +71,17 @@ public final class SmokeTest {
         }
     }
 
+    private static BoundingBox arenaCheck = null;
+
     public static void countIfrits(MinecraftServer server) {
         ServerLevel nether = server.getLevel(Level.NETHER);
         int n = 0;
         for (var e : nether.getAllEntities()) if (e instanceof MegaIfrit) n++;
-        DragonCurse.LOGGER.info("DC_SMOKE mega ifrits loaded: " + n);
+        DragonCurse.LOGGER.info("DC_SMOKE mega ifrits loaded: " + n + (arenaCheck != null ? " arena=" + arenaCheck : ""));
+        if (arenaCheck != null) {
+            var list = nether.getEntitiesOfClass(MegaIfrit.class, AABB.of(arenaCheck).inflate(2));
+            DragonCurse.LOGGER.info("DC_SMOKE ifrits in arena: " + list.size());
+        }
         server.halt(false);
     }
 

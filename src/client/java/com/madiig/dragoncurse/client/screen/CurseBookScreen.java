@@ -139,6 +139,10 @@ public class CurseBookScreen extends Screen {
         return Math.max(0, (filtered.size() - 1) / (COLS * ROWS));
     }
 
+    public void selectForTest(Item item) {
+        select(item, false);
+    }
+
     private void select(Item item, boolean usages) {
         selected = item;
         usageMode = usages;

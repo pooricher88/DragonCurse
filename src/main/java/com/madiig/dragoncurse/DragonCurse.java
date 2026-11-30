@@ -86,9 +86,9 @@ public class DragonCurse implements ModInitializer {
         });
 
         if (com.madiig.dragoncurse.test.SmokeTest.enabled()) {
-            ServerLifecycleEvents.SERVER_STARTED.register(com.madiig.dragoncurse.test.SmokeTest::runServer);
+            ServerLifecycleEvents.SERVER_STARTED.register(srv -> { if (srv.isDedicatedServer()) com.madiig.dragoncurse.test.SmokeTest.runServer(srv); });
             ServerTickEvents.END_SERVER_TICK.register(server -> {
-                if (server.getTickCount() == 200) com.madiig.dragoncurse.test.SmokeTest.countIfrits(server);
+                if (server.isDedicatedServer() && server.getTickCount() == 300) com.madiig.dragoncurse.test.SmokeTest.countIfrits(server);
             });
         }
 
