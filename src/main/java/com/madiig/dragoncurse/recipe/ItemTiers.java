@@ -47,6 +47,15 @@ public final class ItemTiers {
             "minecraft:white_carpet", "minecraft:lantern", "minecraft:chain"
     );
 
+    /** Сировина, яку не добути голими руками (потрібні ножиці / Шовковий дотик) — не годиться для перших крафтів. */
+    private static final Set<String> HARD_RAW = Set.of(
+            "minecraft:ice", "minecraft:packed_ice", "minecraft:blue_ice", "minecraft:mycelium", "minecraft:podzol",
+            "minecraft:grass_block", "minecraft:cobweb", "minecraft:dead_bush", "minecraft:fern", "minecraft:large_fern",
+            "minecraft:grass", "minecraft:tall_grass", "minecraft:seagrass", "minecraft:vine", "minecraft:glow_lichen",
+            "minecraft:bookshelf", "minecraft:turtle_egg", "minecraft:hanging_roots", "minecraft:big_dripleaf",
+            "minecraft:small_dripleaf", "minecraft:spore_blossom", "minecraft:mangrove_roots", "minecraft:snow"
+    );
+
     private ItemTiers() {}
 
     public static String idOf(Item item) {
@@ -72,7 +81,9 @@ public final class ItemTiers {
 
     /** 0 — звичайні, 1 — незвичайні, 2 — рідкісні, 3 — епічні, 4 — легендарні (не міняються). */
     public static int tierOf(Item item) {
-        String p = path(idOf(item));
+        String id = idOf(item);
+        String p = path(id);
+        if (HARD_RAW.contains(id) || p.endsWith("_leaves")) return 2;
 
         if (any(p, "netherite", "nether_star", "echo_shard", "sculk", "shulker", "elytra", "totem",
                 "heart_of_the_sea", "dragon_", "end_crystal", "conduit", "beacon", "trident", "enchanted_golden_apple",
