@@ -79,7 +79,7 @@ public final class SmokeTest {
         ServerLevel ow = server.overworld();
         var fp = net.fabricmc.fabric.api.entity.FakePlayer.get(ow);
         var rm = server.getRecipeManager();
-        String[] ids = {"minecraft:stone_pickaxe", "minecraft:crafting_table", "minecraft:oak_planks", "minecraft:stick", "minecraft:furnace"};
+        String[] ids = {"minecraft:crafting_table", "minecraft:oak_planks", "minecraft:stick", "minecraft:wooden_pickaxe", "minecraft:stone_pickaxe", "minecraft:furnace", "minecraft:iron_pickaxe", "minecraft:torch", "minecraft:book", "minecraft:ender_eye"};
         for (String id : ids) {
             var opt = rm.byKey(new net.minecraft.resources.ResourceLocation(id));
             if (opt.isEmpty()) { DragonCurse.LOGGER.error("DC_SMOKE_FAIL no recipe " + id); continue; }

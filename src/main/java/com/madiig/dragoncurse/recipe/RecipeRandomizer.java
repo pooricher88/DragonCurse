@@ -111,15 +111,17 @@ public final class RecipeRandomizer {
         Map<String, List<String>> pools = new TreeMap<>();
         for (Key k : keys.values()) {
             boolean locked = false;
-            int tier = 0;
+            int tier = Integer.MAX_VALUE;
             boolean raw = false;
             for (Item it : k.items()) {
                 if (!ItemTiers.survivalObtainable(it)) locked = true;
                 ItemStack def = it.getDefaultInstance();
                 if (def.isDamageableItem() || it.getMaxStackSize() == 1) locked = true;
-                tier = Math.max(tier, ItemTiers.tierOf(it));
+                // тир тегу (напр. «будь-які дошки») = найдешевший предмет у ньому
+                tier = Math.min(tier, ItemTiers.tierOf(it));
                 if (start.contains(it)) raw = true;
             }
+            if (tier == Integer.MAX_VALUE) tier = 0;
             if (locked || tier >= ItemTiers.LOCKED) continue;
             pools.computeIfAbsent(tier + (raw ? "_raw" : "_crafted"), p -> new ArrayList<>()).add(k.id());
         }
@@ -196,7 +198,7 @@ public final class RecipeRandomizer {
     /** Симулюємо прогрес: чи можна з сировини дійти до всіх важливих предметів. */
     private static boolean playable(Map<String, String> m, Map<String, Key> keys, List<Recipe<?>> crafting,
                                     Set<Item> start, RegistryAccess ra, Set<Item> craftOutputs) {
-        record View(List<Set<Item>> need, Item out) {}
+        record View(List<Set<Item>> need, Item out, boolean needsTable) {}
         List<View> views = new ArrayList<>();
         for (Recipe<?> r : crafting) {
             ItemStack res = r.getResultItem(ra);
@@ -213,7 +215,8 @@ public final class RecipeRandomizer {
                 if (key.items().size() == 1 && key.items().contains(res.getItem())) selfLoop = true;
             }
             if (selfLoop) continue; // рецепт, що вимагає сам себе — марний
-            views.add(new View(need, res.getItem()));
+            boolean small = r instanceof ShapedRecipe sr ? sr.getWidth() <= 2 && sr.getHeight() <= 2 : need.size() <= 4;
+            views.add(new View(need, res.getItem(), !small));
         }
         Set<Item> reach = new HashSet<>(start);
         boolean[] done = new boolean[views.size()];
@@ -223,6 +226,7 @@ public final class RecipeRandomizer {
             for (int i = 0; i < views.size(); i++) {
                 if (done[i]) continue;
                 View v = views.get(i);
+                if (v.needsTable() && !reach.contains(Items.CRAFTING_TABLE)) continue;
                 boolean ok = true;
                 for (Set<Item> need : v.need()) {
                     boolean has = false;
