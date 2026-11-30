@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "dragoncurse:item/excalibur_scroll" },
+  "overrides": [
+    { "predicate": { "dragoncurse:hidden": 1 }, "model": "dragoncurse:item/excalibur_scroll_hidden" }
+  ]
+}

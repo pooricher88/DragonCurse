@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "dragoncurse",
+  "version": "${version}",
+  "name": "Прокляття Дракона",
+  "description": "Кооп для трьох: Сліпий, Глухий і Німий. Знайдіть креслення Екскалібура, переможіть Мега Іфрита і зніміть прокляття Дракона.",
+  "authors": ["Madiig"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/dragoncurse/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.madiig.dragoncurse.DragonCurse"],
+    "client": ["com.madiig.dragoncurse.client.DragonCurseClient"],
+    "voicechat": ["com.madiig.dragoncurse.voice.CurseVoicePlugin"]
+  },
+  "mixins": [
+    "dragoncurse.mixins.json",
+    {
+      "config": "dragoncurse.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*",
+    "voicechat": "*"
+  }
+}

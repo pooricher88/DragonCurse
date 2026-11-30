@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.madiig.dragoncurse.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "CommandsMixin",
+    "EnderDragonMixin",
+    "FoodDataAccessor",
+    "FoodDataMixin",
+    "NetherFortressStructureMixin",
+    "PlayerMixin",
+    "ServerGamePacketListenerMixin",
+    "StructurePiecesBuilderAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
