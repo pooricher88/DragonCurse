@@ -239,7 +239,7 @@ public class CurseBookScreen extends Screen {
                 g.drawCenteredString(font, "Рецепт " + (recipeIdx + 1) + "/" + shown.size(), rx + 78, y0 + 154, 0x5A4025);
             }
         }
-        g.drawString(font, "ЛКМ — крафт, ПКМ — де використовується", rx, y0 + H - 14, 0x8B6B45, false);
+        g.drawString(font, "ЛКМ — крафт • ПКМ — де треба", rx, y0 + H - 14, 0x8B6B45, false);
 
         super.render(g, mx, my, pt);
         if (!hover.isEmpty()) g.renderTooltip(font, hover, mx, my);

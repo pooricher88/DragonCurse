@@ -1,5 +1,8 @@
 name: build
-on: [push, pull_request, workflow_dispatch]
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -18,3 +21,18 @@ jobs:
           name: dragoncurse-jar
           path: build/libs/dragoncurse-*.jar
           if-no-files-found: error
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          JAR=$(ls build/libs/dragoncurse-*.jar | grep -v sources | head -1)
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest "$JAR" --title "Прокляття Дракона (остання збірка)" \
+            --notes "Fabric 1.20.1. Потрібні: Fabric API, Simple Voice Chat. Покладіть jar у папку mods." --latest
+      - name: Publish jar to branch builds
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p /tmp/out && cp build/libs/dragoncurse-*.jar /tmp/out/
+          cd /tmp/out && git init -q -b builds && git add . && git -c user.name=ci -c user.email=ci@example.com commit -qm build
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" builds
