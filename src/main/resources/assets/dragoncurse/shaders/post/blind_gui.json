@@ -1,0 +1,7 @@
+{
+  "targets": ["swap"],
+  "passes": [
+    { "name": "dragoncurse_gui", "intarget": "minecraft:main", "outtarget": "swap" },
+    { "name": "dragoncurse_copy", "intarget": "swap", "outtarget": "minecraft:main" }
+  ]
+}

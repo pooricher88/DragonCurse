@@ -9,10 +9,6 @@
         { "name": "DepthSampler", "id": "minecraft:main:depth" }
       ]
     },
-    {
-      "name": "blit",
-      "intarget": "swap",
-      "outtarget": "minecraft:main"
-    }
+    { "name": "dragoncurse_copy", "intarget": "swap", "outtarget": "minecraft:main" }
   ]
 }

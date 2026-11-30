@@ -1,7 +1,7 @@
 {
   "blend": { "func": "add", "srcrgb": "one", "dstrgb": "zero" },
   "vertex": "dragoncurse_post",
-  "fragment": "dragoncurse_gray",
+  "fragment": "dragoncurse_gui",
   "attributes": [ "Position" ],
   "samplers": [ { "name": "DiffuseSampler" } ],
   "uniforms": [

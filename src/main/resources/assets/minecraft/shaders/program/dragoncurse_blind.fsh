@@ -27,7 +27,7 @@ float lum(vec2 uv) {
 void main() {
     float dc = linDepth(texCoord);
     if (dc > Range) {
-        fragColor = vec4(0.0, 0.0, 0.0, 1.0);
+        fragColor = vec4(0.0, 0.0, 0.0, 0.0);
         return;
     }
     vec2 ox = vec2(oneTexel.x, 0.0);
@@ -56,5 +56,6 @@ void main() {
     float edge = max(max(sil, crease), hint);
     float fade = 1.0 - smoothstep(Range * 0.55, Range, dc);
     float v = edge * fade;
-    fragColor = vec4(v, v, v, 1.0);
+    // альфа 0 позначає «це світ» — так прохід інтерфейсу відрізняє світ від GUI
+    fragColor = vec4(v, v, v, 0.0);
 }

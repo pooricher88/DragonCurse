@@ -29,6 +29,7 @@ public final class SmokeTest {
     public static void runServer(MinecraftServer server) {
         try {
             DragonCurse.LOGGER.info("DC_SMOKE recipes: " + RecipeRandomizer.lastSummary);
+            craftingTest(server);
             ServerLevel nether = server.getLevel(Level.NETHER);
             ResourceKey<Structure> key = BuiltinStructures.FORTRESS;
             Structure fortress = server.registryAccess().registryOrThrow(Registries.STRUCTURE).get(key);
@@ -72,6 +73,51 @@ public final class SmokeTest {
     }
 
     private static BoundingBox arenaCheck = null;
+
+    /** Крафт реальним (фейковим) гравцем через верстат і через інвентар 2x2. */
+    private static void craftingTest(MinecraftServer server) {
+        ServerLevel ow = server.overworld();
+        var fp = net.fabricmc.fabric.api.entity.FakePlayer.get(ow);
+        var rm = server.getRecipeManager();
+        String[] ids = {"minecraft:stone_pickaxe", "minecraft:crafting_table", "minecraft:oak_planks", "minecraft:stick", "minecraft:furnace"};
+        for (String id : ids) {
+            var opt = rm.byKey(new net.minecraft.resources.ResourceLocation(id));
+            if (opt.isEmpty()) { DragonCurse.LOGGER.error("DC_SMOKE_FAIL no recipe " + id); continue; }
+            var r = opt.get();
+            int w = 3, h = 3;
+            var ings = r.getIngredients();
+            if (r instanceof net.minecraft.world.item.crafting.ShapedRecipe sr) { w = sr.getWidth(); h = sr.getHeight(); }
+            StringBuilder desc = new StringBuilder();
+            // 3x3 верстат
+            var menu = new net.minecraft.world.inventory.CraftingMenu(1, fp.getInventory(),
+                    net.minecraft.world.inventory.ContainerLevelAccess.create(ow, BlockPos.ZERO));
+            for (int i = 0; i < ings.size(); i++) {
+                var ing = ings.get(i);
+                if (ing.isEmpty()) continue;
+                int slot;
+                if (r instanceof net.minecraft.world.item.crafting.ShapedRecipe) slot = 1 + (i / w) * 3 + (i % w);
+                else slot = 1 + i;
+                var st = ing.getItems()[0].copy();
+                desc.append(st.getItem()).append(' ');
+                menu.getSlot(slot).set(st);
+            }
+            var res = menu.getSlot(0).getItem();
+            DragonCurse.LOGGER.info("DC_SMOKE craft table " + id + " [" + desc.toString().trim() + "] -> " + res);
+            // 2x2 інвентар
+            if (w <= 2 && h <= 2 && ings.size() <= 4) {
+                var inv = fp.inventoryMenu;
+                for (int i = 1; i <= 4; i++) inv.getSlot(i).set(net.minecraft.world.item.ItemStack.EMPTY);
+                for (int i = 0; i < ings.size(); i++) {
+                    var ing = ings.get(i);
+                    if (ing.isEmpty()) continue;
+                    int slot = (r instanceof net.minecraft.world.item.crafting.ShapedRecipe) ? 1 + (i / w) * 2 + (i % w) : 1 + i;
+                    inv.getSlot(slot).set(ing.getItems()[0].copy());
+                }
+                DragonCurse.LOGGER.info("DC_SMOKE craft inv2x2 " + id + " -> " + inv.getSlot(0).getItem());
+                for (int i = 1; i <= 4; i++) inv.getSlot(i).set(net.minecraft.world.item.ItemStack.EMPTY);
+            }
+        }
+    }
 
     public static void countIfrits(MinecraftServer server) {
         ServerLevel nether = server.getLevel(Level.NETHER);

@@ -21,6 +21,8 @@ public final class ClientSmokeTest {
     private static int worldTicks = 0;
     private static boolean titleDone = false;
     private static boolean ok = true;
+    private static boolean exited = false;
+    private static int exitTicks = 0;
 
     private ClientSmokeTest() {}
 
@@ -43,7 +45,7 @@ public final class ClientSmokeTest {
         ticks++;
         if (!titleDone && ticks >= 100) {
             titleDone = true;
-            for (String id : new String[]{"shaders/post/blind_world.json", "shaders/post/blind_gray.json"}) {
+            for (String id : new String[]{"shaders/post/blind_world.json", "shaders/post/blind_gui.json"}) {
                 try {
                     PostChain c = new PostChain(mc.getTextureManager(), mc.getResourceManager(), mc.getMainRenderTarget(), DragonCurse.id(id));
                     c.resize(mc.getWindow().getWidth(), mc.getWindow().getHeight());
@@ -66,6 +68,12 @@ public final class ClientSmokeTest {
             }
         }
         if (mc.level == null || mc.player == null) {
+            if (exited && ++exitTicks == 80) {
+                shot(mc, "8_title_after_exit");
+                DragonCurse.LOGGER.info("DC_SMOKE after exit active=" + LocalRole.active + " role=" + LocalRole.role);
+                if (LocalRole.active) ok = false;
+            }
+            if (exited && exitTicks == 90) finish(mc);
             if (ticks > 6000) finish(mc);
             return;
         }
@@ -108,7 +116,19 @@ public final class ClientSmokeTest {
                 case 300 -> shot(mc, "6_book_excalibur");
                 case 301 -> mc.setScreen(null);
                 case 330 -> shot(mc, "7_mute_hud");
-                case 340 -> finish(mc);
+                case 340 -> {
+                    LocalRole.active = true;
+                    LocalRole.role = Role.BLIND;
+                }
+                case 370 -> {
+                    exited = true;
+                    boolean local = mc.isLocalServer();
+                    mc.level.disconnect();
+                    if (local) mc.clearLevel(new net.minecraft.client.gui.screens.GenericDirtMessageScreen(
+                            net.minecraft.network.chat.Component.literal("saving")));
+                    else mc.clearLevel();
+                    mc.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
+                }
                 default -> {}
             }
         } catch (Throwable t) {

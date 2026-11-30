@@ -97,6 +97,11 @@ public class DragonCurseClient implements ClientModInitializer {
         }));
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            // вийшли зі світу — знімаємо всі ефекти ролі
+            if (mc.level == null && (LocalRole.active || LocalRole.role != Role.NONE)) {
+                ClientState.reset();
+                BlindEffect.reset();
+            }
             while (WHEEL_KEY.consumeClick()) {
                 if (mc.screen != null || mc.player == null) continue;
                 if (LocalRole.effective() == Role.MUTE || (!LocalRole.active && mc.player.isCreative())) {

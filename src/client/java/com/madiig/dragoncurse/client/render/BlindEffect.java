@@ -10,11 +10,11 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * Зір Сліпого: світ — білі контури на чорному тлі лише на 5 блоків (шейдер по буферу глибини),
- * а весь інтерфейс — чорно-білий.
+ * а інтерфейс — чорний з білою облямівкою, предмети — силуети.
  */
 public final class BlindEffect {
     private static final ResourceLocation WORLD_ID = DragonCurse.id("shaders/post/blind_world.json");
-    private static final ResourceLocation GRAY_ID = DragonCurse.id("shaders/post/blind_gray.json");
+    private static final ResourceLocation GRAY_ID = DragonCurse.id("shaders/post/blind_gui.json");
     private static PostChain world;
     private static PostChain gray;
     private static int lastW = -1, lastH = -1;
@@ -23,7 +23,8 @@ public final class BlindEffect {
     private BlindEffect() {}
 
     public static boolean active() {
-        return LocalRole.effective() == Role.BLIND;
+        Minecraft mc = Minecraft.getInstance();
+        return mc.level != null && mc.player != null && LocalRole.effective() == Role.BLIND;
     }
 
     private static PostChain load(ResourceLocation id) {

@@ -21,18 +21,17 @@ public final class CurseCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("curse")
-                .requires(s -> s.hasPermission(2))
-                .then(Commands.literal("start").executes(c -> {
+                .then(Commands.literal("start").requires(CurseCommands::canStart).executes(c -> {
                     int n = CurseManager.start(c.getSource().getServer());
                     c.getSource().sendSuccess(() -> Component.literal("Прокляття накладено на " + n + " гравців"), true);
                     return n;
                 }))
-                .then(Commands.literal("stop").executes(c -> {
+                .then(Commands.literal("stop").requires(CurseCommands::isHost).executes(c -> {
                     CurseManager.stop(c.getSource().getServer(), false);
                     c.getSource().sendSuccess(() -> Component.literal("Прокляття вимкнено"), true);
                     return 1;
                 }))
-                .then(Commands.literal("role")
+                .then(Commands.literal("role").requires(CurseCommands::isHost)
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("role", StringArgumentType.word())
                                         .suggests((c, b) -> SharedSuggestionProvider.suggest(
@@ -56,14 +55,26 @@ public final class CurseCommands {
                     c.getSource().sendSuccess(() -> Component.literal(sb.toString()).withStyle(ChatFormatting.YELLOW), false);
                     return 1;
                 }))
-                .then(Commands.literal("give")
+                .then(Commands.literal("give").requires(CurseCommands::isHost)
                         .then(Commands.literal("book").executes(c -> give(c.getSource(), new ItemStack(ModItems.CURSE_BOOK))))
                         .then(Commands.literal("scroll").executes(c -> give(c.getSource(), new ItemStack(ModItems.EXCALIBUR_SCROLL))))
                         .then(Commands.literal("excalibur").executes(c -> give(c.getSource(), new ItemStack(ModItems.EXCALIBUR)))))
-                .then(Commands.literal("unlock").executes(c -> {
+                .then(Commands.literal("unlock").requires(CurseCommands::isHost).executes(c -> {
                     ScrollLogic.unlock(c.getSource().getServer(), null);
                     return 1;
                 })));
+    }
+
+    /** Оператор або власник світу (хост LAN / одиночної гри) — навіть без читів. */
+    public static boolean isHost(CommandSourceStack s) {
+        if (s.hasPermission(2)) return true;
+        ServerPlayer p = s.getPlayer();
+        return p != null && s.getServer().isSingleplayerOwner(p.getGameProfile());
+    }
+
+    /** Почати гру може хост, а якщо прокляття ще не накладене — будь-хто. */
+    private static boolean canStart(CommandSourceStack s) {
+        return isHost(s) || !CurseState.get(s.getServer()).active;
     }
 
     private static int give(CommandSourceStack src, ItemStack stack) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

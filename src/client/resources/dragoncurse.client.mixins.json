@@ -6,6 +6,7 @@
   "client": [
     "AbstractContainerScreenMixin",
     "GameRendererMixin",
+    "GuiGraphicsMixin",
     "GuiMixin",
     "RecipeToastMixin",
     "SoundEngineMixin"
