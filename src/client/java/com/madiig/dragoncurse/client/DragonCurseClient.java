@@ -48,6 +48,8 @@ public class DragonCurseClient implements ClientModInitializer {
         WHEEL_KEY = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.dragoncurse.marker_wheel",
                 InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, "category.dragoncurse"));
 
+        ClientSmokeTest.init();
+
         DragonCurse.openBookHook = () -> Minecraft.getInstance().setScreen(new CurseBookScreen());
 
         ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {

@@ -85,6 +85,13 @@ public class DragonCurse implements ModInitializer {
             }
         });
 
+        if (com.madiig.dragoncurse.test.SmokeTest.enabled()) {
+            ServerLifecycleEvents.SERVER_STARTED.register(com.madiig.dragoncurse.test.SmokeTest::runServer);
+            ServerTickEvents.END_SERVER_TICK.register(server -> {
+                if (server.getTickCount() == 200) com.madiig.dragoncurse.test.SmokeTest.countIfrits(server);
+            });
+        }
+
         LOGGER.info("Прокляття Дракона завантажено");
     }
 }
