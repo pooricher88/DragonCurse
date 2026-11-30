@@ -19,6 +19,7 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 
+import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
 
@@ -33,12 +34,11 @@ public class ExcaliburRecipe extends CustomRecipe {
         super(id, category);
     }
 
-    @SuppressWarnings("unchecked")
-    public static final Predicate<ItemStack>[] PATTERN = new Predicate[]{
+    public static final List<Predicate<ItemStack>> PATTERN = List.<Predicate<ItemStack>>of(
             s -> book(s, Enchantments.SMITE), s -> s.is(Items.GOLD_BLOCK), s -> book(s, Enchantments.SHARPNESS),
             s -> s.is(Items.DIAMOND), s -> s.is(Items.GOLDEN_SWORD), s -> s.is(Items.GOLD_BLOCK),
             s -> s.is(Items.BLAZE_ROD), s -> s.is(Items.DIAMOND), s -> book(s, Enchantments.BANE_OF_ARTHROPODS)
-    };
+    );
 
     /** Предмети для показу в Книзі Пам'яті. */
     public static ItemStack[] displayStacks() {
@@ -66,7 +66,7 @@ public class ExcaliburRecipe extends CustomRecipe {
         boolean unlocked = level instanceof ServerLevel sl ? CurseState.get(sl.getServer()).excaliburUnlocked : LocalRole.excaliburUnlocked;
         if (!unlocked) return false;
         for (int i = 0; i < 9; i++) {
-            if (!PATTERN[i].test(c.getItem(i))) return false;
+            if (!PATTERN.get(i).test(c.getItem(i))) return false;
         }
         return true;
     }

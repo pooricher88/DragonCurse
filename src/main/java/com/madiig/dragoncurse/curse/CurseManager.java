@@ -243,7 +243,7 @@ public final class CurseManager {
         }
 
         if (st.roleOf(sp.getUUID()) == Role.DEAF) {
-            boolean regen = sp.level().getGameRules().getBoolean(GameRules.RULE_NATURALREGENERATION);
+            boolean regen = sp.level().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION);
             st.regenTimer++;
             if (regen && st.sharedSaturation > 0f && sp.isHurt() && st.sharedFood >= 20) {
                 if (st.regenTimer >= 10) {
